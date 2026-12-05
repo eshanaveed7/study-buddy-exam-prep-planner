@@ -1,0 +1,36 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python dependencies
+venv/
+.venv/
+env/
+
+# Python cache and testing
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Frontend dependencies and build files
+node_modules/
+dist/
+build/
+
+# Database backups
+backups/
+*.bak
+*.dump
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

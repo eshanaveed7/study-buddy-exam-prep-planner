@@ -1,0 +1,32 @@
+// Paste this into dbdiagram.io to redraw the ER diagram
+Table users { user_id int [pk, increment] full_name varchar(100) [not null] email varchar(150) [unique, not null] password_hash varchar(255) [not null] role varchar(10) [not null, default: 'student'] created_at datetime }
+Table courses { course_id int [pk, increment] user_id int [not null] course_name varchar(100) [not null] course_code varchar(20) is_deleted boolean [default: false] created_at datetime }
+Table topics { topic_id int [pk, increment] course_id int [not null] topic_name varchar(150) [not null] difficulty int [default: 2] is_deleted boolean [default: false] }
+Table exams { exam_id int [pk, increment] course_id int [not null] exam_type varchar(30) exam_date date [not null] }
+Table revision_plan { plan_id int [pk, increment] user_id int [not null] exam_id int [not null] topic_id int [not null] plan_date date [not null] planned_minutes int [not null] status varchar(15) [default: 'pending'] }
+Table notifications { notification_id int [pk, increment] user_id int [not null] message varchar(255) [not null] type varchar(30) is_read boolean [default: false] created_at datetime }
+Table questions { question_id int [pk, increment] topic_id int [not null] question_text text [not null] option_a varchar(255) option_b varchar(255) option_c varchar(255) option_d varchar(255) correct_option char(1) [not null] }
+Table quiz_attempts { attempt_id int [pk, increment] user_id int [not null] topic_id int [not null] score decimal(5,2) attempted_at datetime }
+Table quiz_answers { answer_id int [pk, increment] attempt_id int [not null] question_id int [not null] selected_option char(1) is_correct boolean }
+Table bookmarks { user_id int [not null] question_id int [not null] indexes { (user_id, question_id) [pk] } }
+Table study_sessions { session_id int [pk, increment] user_id int [not null] topic_id int [not null] duration_minutes int [not null] session_date date [not null] }
+Table topic_stats { topic_id int [pk] avg_score decimal(5,2) [default: 0] attempts_count int [default: 0] last_studied date }
+Table activity_log { log_id int [pk, increment] user_id int action varchar(255) [not null] created_at datetime }
+Ref: courses.user_id > users.user_id
+Ref: topics.course_id > courses.course_id
+Ref: exams.course_id > courses.course_id
+Ref: revision_plan.user_id > users.user_id
+Ref: revision_plan.exam_id > exams.exam_id
+Ref: revision_plan.topic_id > topics.topic_id
+Ref: notifications.user_id > users.user_id
+Ref: questions.topic_id > topics.topic_id
+Ref: quiz_attempts.user_id > users.user_id
+Ref: quiz_attempts.topic_id > topics.topic_id
+Ref: quiz_answers.attempt_id > quiz_attempts.attempt_id
+Ref: quiz_answers.question_id > questions.question_id
+Ref: bookmarks.user_id > users.user_id
+Ref: bookmarks.question_id > questions.question_id
+Ref: study_sessions.user_id > users.user_id
+Ref: study_sessions.topic_id > topics.topic_id
+Ref: topic_stats.topic_id - topics.topic_id
+Ref: activity_log.user_id > users.user_id
